@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>زجاجي — ويدجتات زجاجية</title>
+<style>
+  :root { --mint:#2BE8C8; --violet:#6C63FF; --bg:#070A10; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",system-ui,-apple-system,"Noto Naskh Arabic",Tahoma,sans-serif;
+         background:radial-gradient(1200px 600px at 80% -10%, #1a2140 0%, var(--bg) 55%); color:#fff; }
+  .wrap { max-width:820px; margin:0 auto; padding:56px 22px 80px; }
+  .brand { display:flex; align-items:center; gap:14px; }
+  .mark { width:64px; height:64px; border-radius:16px; background:linear-gradient(135deg,var(--mint),var(--violet));
+          display:grid; place-items:center; font-size:30px; }
+  h1 { font-size:34px; margin:22px 0 6px; }
+  .sub { color:#9fb0c6; font-size:16px; margin:0 0 26px; }
+  .cta { display:inline-block; background:linear-gradient(135deg,var(--mint),var(--violet)); color:#04121a;
+         font-weight:700; padding:15px 30px; border-radius:16px; text-decoration:none; font-size:17px; }
+  .meta { color:#7f8fa6; font-size:13px; margin-top:12px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin:38px 0; }
+  .card { background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.09); border-radius:18px; padding:18px; }
+  .card h3 { margin:0 0 6px; font-size:16px; color:var(--mint); }
+  .card p { margin:0; color:#b9c6d6; font-size:14px; line-height:1.7; }
+  .num { display:flex; gap:26px; margin:30px 0 10px; flex-wrap:wrap; }
+  .num div b { display:block; font-size:30px; background:linear-gradient(135deg,var(--mint),var(--violet));
+               -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .num div span { color:#8fa0b6; font-size:13px; }
+  footer { color:#5f6c80; font-size:12px; margin-top:44px; border-top:1px solid rgba(255,255,255,.08); padding-top:18px; }
+  a { color:var(--mint); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><div class="mark">◈</div><strong style="font-size:19px">زجاجي</strong></div>
+  <h1>ويدجتات زجاجية لهاتفك</h1>
+  <p class="sub">٧٥ ويدجت نيتف بالعربي — ساعة، طقس، مواقيت صلاة، قرآن وحديث، مباريات، تقويم هجري، وأكثر. تخصيص كامل، أوفلاين، ومجاني بالكامل.</p>
+  <a class="cta" id="dl" href="https://github.com/y21uu2/zujaji/releases/latest">حمّل أحدث نسخة</a>
+  <div class="meta" id="ver">آخر إصدار من GitHub</div>
+
+  <div class="num">
+    <div><b>٢٥</b><span>نوع ويدجت</span></div>
+    <div><b>٧٥</b><span>ويدجت جاهز</span></div>
+    <div><b>١٢</b><span>خط عربي</span></div>
+    <div><b>٠</b><span>اشتراك أو إعلان</span></div>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>ساعة وتاريخ</h3><p>رقمية وتناظرية، ساعات عالمية، تقويم شهري، تاريخ ميلادي وهجري، أيام وأشهر بالخط العربي.</p></div>
+    <div class="card"><h3>إسلاميات</h3><p>مواقيت صلاة بحساب على الجهاز، عدّاد للصلاة القادمة، أذكار وقرآن وحديث ودعاء وأسماء الله الحسنى أوفلاين.</p></div>
+    <div class="card"><h3>رياضة</h3><p>نتائج حية لأهم الدوريات مع شعارات الأندية والدقيقة، وتحديث كل ١٥ دقيقة وقت الماتش.</p></div>
+    <div class="card"><h3>نظام</h3><p>بطارية، تخزين، تتبع تقدم، عدّاد تسبيح، وملاحظات — بلمسة زجاج.</p></div>
+  </div>
+
+  <p style="color:#9fb0c6;font-size:14px;line-height:1.9">
+    كل ويدجت ليه ٣ تصميمات: زجاج، نيون، وعائم من غير لوح. وتقدر تغيّر لون الزجاج وألوان النص والتمييز والخط ونمط الأرقام والاستدارة والشفافية والبلور واللغة — بمعاينة حية قبل الإضافة. الإعدادات بتتصدّر وتتستورد، والتطبيق بيحدّث نفسه من GitHub.
+  </p>
+
+  <footer>
+    زجاجي · نسخة خاصة · مجاني بالكامل · مفيش تتبع ولا حسابات.<br>
+    بيانات المباريات من ESPN، الطقس من Open-Meteo، القرآن والحديث من quran-api و hadith-api. الخطوط بترخيص OFL.
+  </footer>
+</div>
+<script>
+fetch('https://api.github.com/repos/y21uu2/zujaji/releases/latest')
+  .then(function (r) { return r.json(); })
+  .then(function (j) {
+    if (!j || !j.tag_name) return;
+    var apk = (j.assets || []).filter(function (a) { return /\.apk$/i.test(a.name); })[0];
+    document.getElementById('ver').textContent = 'آخر إصدار ' + j.tag_name + (apk ? ' · ' + (Math.round(apk.size / 104857.6) / 10) + ' ميجا' : '');
+    if (apk) document.getElementById('dl').href = apk.browser_download_url;
+  })
+  .catch(function () {});
+</script>
+</body>
+</html>
